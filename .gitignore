@@ -24,3 +24,5 @@ cert.pem
 *.credentials.json
 local/
 A*S.md
+
+AGENTS.md
