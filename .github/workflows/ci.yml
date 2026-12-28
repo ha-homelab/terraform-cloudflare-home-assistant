@@ -11,13 +11,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scope:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@4b3bddac920c8dba040c330ac1e5488b27b26110 # v0.1.21
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@6b70855d05f0fc2d731cdc3fd4ee04c05bc4ca3b # v0.1.21-beta.19
     with:
       force-full: false
   terraform:
     if: ${{ needs.scope.outputs.run == 'true' }}
     needs: ["scope"]
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/terraform-ci.yml@4b3bddac920c8dba040c330ac1e5488b27b26110 # v0.1.21
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/terraform-ci.yml@6b70855d05f0fc2d731cdc3fd4ee04c05bc4ca3b # v0.1.21-beta.19
     with:
       terraform-version: 1.15.7
       tflint-enabled: false
@@ -89,7 +89,7 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@4b3bddac920c8dba040c330ac1e5488b27b26110 # v0.1.21
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@6b70855d05f0fc2d731cdc3fd4ee04c05bc4ca3b # v0.1.21-beta.19
     with:
       languages: actions,python
       run-codeql: true
@@ -100,7 +100,7 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-required.yml@4b3bddac920c8dba040c330ac1e5488b27b26110 # v0.1.21
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-required.yml@6b70855d05f0fc2d731cdc3fd4ee04c05bc4ca3b # v0.1.21-beta.19
   gate:
     name: CI gate
     needs: ["contracts", "documentation", "scope", "security", "security-analysis", "terraform"]
